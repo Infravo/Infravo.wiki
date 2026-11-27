@@ -12,7 +12,12 @@ curl -fsSL https://get.infravo.de | sudo sh
 
 **Einstieg**
 - [Funktionsumfang](Funktionsumfang): Bereiche, Rollen und geplante Aufgaben
-- [Installation](Installation): Installer, Proxy und Zertifikate
+- [Installation](Installation): Installer, Proxy, Zertifikate und Demo-Modus
+
+**Funktionen**
+- [Kalender](Kalender): Fristen, eigene Termine und Abo für Outlook
+- [Schwachstellen](Schwachstellen): BSI-Meldungen und CVE-Katalog
+- [API und MCP-Server](API-und-MCP-Server): REST-API, OpenAPI und KI-Clients
 
 **Betrieb**
 - [Betrieb mit dem CLI](Betrieb-mit-dem-CLI)
@@ -22,6 +27,7 @@ curl -fsSL https://get.infravo.de | sudo sh
 - [Update-Kanäle und Offline-Betrieb](Update-Kanaele-und-Offline-Betrieb)
 
 **Anbindungen und Sicherheit**
+- [Anmeldung und Sicherheit](Anmeldung-und-Sicherheit): Passwörter, Authenticator-App, Header
 - [Microsoft Entra ID](Microsoft-Entra-ID)
 - [Active Directory](Active-Directory)
 - [Audit-Log und SIEM](Audit-Log-und-SIEM)

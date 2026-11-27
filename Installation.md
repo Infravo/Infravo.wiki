@@ -28,3 +28,9 @@ sudo infravo install --proxy caddy --tls files --cert fullchain.pem --key key.pe
 Das Zertifikat wird beim Installieren geprüft (Paar, Ablauf, Name). Ein neues Zertifikat aus Ihrer CA spielen Sie ohne Ausfall ein mit `infravo tls install --cert … --key …`; `infravo doctor` warnt 14 Tage vor Ablauf.
 
 Weitere Optionen: `--http-port`, `--https-port`, `--bind`, `--version X.Y.Z`, `--with-llm` (lokales Sprachmodell für die Rechnungserkennung, braucht etwa 6 GB RAM) und `--no-admin`.
+
+## Demo-Modus
+
+Für Test- und Vorführsysteme füllt `infravo demo` die Installation mit Beispieldaten (Lieferanten, Geräte, Software, Verträge, Budgets, Subnetze, Aufgaben) und legt den Benutzer **Admin** mit dem Passwort **Admin** an. Der Befehl verlangt zur Bestätigung die Eingabe `DEMO` (oder `--yes`). Lokal entspricht das `php artisan infravo:demo`.
+
+**Niemals auf einem produktiven System ausführen:** Das Konto „Admin“ hat ein bekanntes Passwort und volle Rechte.

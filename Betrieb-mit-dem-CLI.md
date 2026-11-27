@@ -7,9 +7,12 @@
 | `infravo logs [dienst]` | Protokolle der Dienste |
 | `infravo start`, `stop`, `restart [dienst]` | Dienste steuern |
 | `infravo admin create` | Weiteren Administrator anlegen |
+| `infravo demo [--yes]` | Demo-Modus für Test- und Vorführsysteme, siehe [Installation](Installation#demo-modus) |
 | `infravo tls status`, `tls install --cert … --key …` | Zertifikat anzeigen bzw. erneuern (nur mit Caddy) |
 | `infravo backup`, `backup list`, `backup verify`, `backup schedule`, `restore` | [Sicherung und Wiederherstellung](Sicherung-und-Wiederherstellung) |
 | `infravo update check`, `update`, `rollback`, `self-update` | Updates, Rücksetzen und CLI-Aktualisierung: [Updates](Updates) |
+| `infravo channel [stable\|beta]`, `bundle create` | Update-Kanal und Offline-Bundles: [Update-Kanäle und Offline-Betrieb](Update-Kanaele-und-Offline-Betrieb) |
+| `infravo updater enable`, `status`, `disable` | Updates aus der Oberfläche: [System-Updates in der Oberfläche](System-Updates-in-der-Oberflaeche) |
 | `infravo artisan <befehl>` | Artisan-Befehle in der Anwendung, z. B. `audit:verify` |
 | `infravo shell [dienst]`, `exec <dienst> <befehl>` | Shell bzw. Befehl im Container |
 | `infravo uninstall [--purge]` | Container entfernen; mit `--purge` auch alle Daten |

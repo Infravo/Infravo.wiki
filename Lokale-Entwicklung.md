@@ -4,7 +4,7 @@ Voraussetzungen und Abläufe für die Entwicklung auf dem eigenen Rechner. Für 
 
 ## Lokaler Start
 
-Voraussetzungen: Docker mit Compose sowie für das initiale Bootstrap PHP ab 8.3 und Composer. Node ist im Sail-Container enthalten.
+Voraussetzungen: Docker mit Compose sowie für das initiale Bootstrap PHP ab 8.4 und Composer. Node ist im Sail-Container enthalten.
 
 ```sh
 cd infravo
@@ -19,9 +19,9 @@ Die bereits eingerichtete Umgebung lässt sich anschließend mit `composer run d
 
 | Dienst | Aufgabe |
 | --- | --- |
-| `laravel.test` | PHP 8.4 / Laravel, Webzugriff nur über `127.0.0.1:8000` |
-| `mysql` | MySQL 8.4, Anwendungsdatenbank `infravo`, separate Testdatenbank `testing` |
-| `redis` | Redis 7.4 mit Authentifizierung und persistentem Volume; Cache, Sessions und Queue |
+| `laravel.test` | PHP 8.5 / Laravel, Webzugriff nur über `127.0.0.1:8000` |
+| `mysql` | MySQL 9.7, Anwendungsdatenbank `infravo`, separate Testdatenbank `testing` |
+| `redis` | Redis 8.12 mit Authentifizierung und persistentem Volume; Cache, Sessions und Queue |
 | `queue` | Redis-Worker mit drei Versuchen und 90 Sekunden Timeout |
 | `scheduler` | Laravel-Scheduler; entfernt täglich fehlgeschlagene Jobs älter als 30 Tage |
 
@@ -63,4 +63,4 @@ Standardtests verwenden ausschließlich SQLite im Arbeitsspeicher; das benötigt
 
 Für Frontend-Änderungen: `./vendor/bin/sail npm run build`. Optional `./vendor/bin/sail npm run dev -- --host 0.0.0.0` für Vite; Port 5173 ist nur lokal gebunden. Nach Änderungen am Worker-Code `./vendor/bin/sail artisan queue:restart` ausführen.
 
-Installierte Paketversionen stehen in `composer.lock` und `package-lock.json`. Der aktuelle Stand verwendet Laravel 13.35.0, Filament 5.10.1, Shield 4.3.1, ActivityLog 4.1.0, Filament Socialite 3.2.1 und den Microsoft-Provider 4.10.0.
+Installierte Paketversionen stehen in `composer.lock` und `package-lock.json`. Der aktuelle Stand verwendet PHP 8.5, Laravel 13.44.1, Filament 5.12.0, Livewire 4.4.10, PHPUnit 13.4.8, Shield 4.3.1, ActivityLog 4.1.1, Filament Socialite 3.3.0 und den Microsoft-Provider 4.10.0; in den Containern MySQL 9.7, Redis 8.12 und Node 26.

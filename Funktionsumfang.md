@@ -2,31 +2,47 @@
 
 | Bereich | Inhalt |
 | --- | --- |
-| Inventar | Geräte mit Gerätetypen, Zuständigen, Anhängen, Importen (CSV/XLSX) und CSV-Export; Übergabeprotokolle als druckfertiges PDF mit Upload des unterschriebenen Scans; Abgleich mit Microsoft Intune inklusive Compliance-Auswertung und PowerShell-Remediation |
-| Software und Schwachstellen | Software aus Intune (mit Filter für Patches, Treiber und Sprachpakete) oder manuell; Lizenzen mit Plätzen, Laufzeit und verschlüsseltem Schlüssel werden mit den installierten Geräten abgeglichen (Unter- und Überlizenzierung); BSI-Sicherheitsmeldungen (CERT-Bund WID) werden alle 15 Minuten per Fuzzy-Abgleich mit der Software verknüpft und um Ausnutzungsdaten ergänzt (CISA KEV, FIRST EPSS); dringende Treffer erzeugen eine Aufgabe mit Frist und eine E-Mail an die IT-Rolle |
-| Verträge und Finanzen | Verträge mit Zahlungsplänen und Kündigungsfristen, Jahresbudgets, Budgetpositionen, Ist-Ausgaben, Lieferanten |
+| Inventar | Geräte mit Gerätetypen (u. a. IoT), Zuständigen, Anhängen, Zusatzfeldern, Importen (CSV/XLSX) und CSV-Export; Übergabeprotokolle als druckfertiges PDF mit Upload des unterschriebenen Scans; Abgleich mit Microsoft Intune inklusive Compliance-Auswertung und PowerShell-Remediation; Software direkt im Reiter „Software“ eines Geräts hinzufügen |
+| Software und Lizenzen | Software aus Intune (mit Filter für Patches, Treiber und Sprachpakete) oder manuell; Lizenzen mit Anzahl, Packungsgröße, Stückpreis, Laufzeit und verschlüsseltem Schlüssel; benötigte Plätze je Software; Abgleich mit den installierten Geräten (Unter- und Überlizenzierung); Verknüpfung mit externen Dienstleistern |
+| Schwachstellen | BSI-Sicherheitsmeldungen (CERT-Bund WID) alle 15 Minuten und ein CVE-Katalog aus NVD und CIRCL (täglich) mit Ausnutzungsdaten (CISA KEV, FIRST EPSS), abgeglichen mit der installierten Software; dringende Treffer erzeugen eine Aufgabe mit Frist und eine E-Mail an die IT-Rolle. Details: [Schwachstellen](Schwachstellen) |
+| Kalender | Alle offenen Fristen aus Aufgaben, Verträgen, Geräten, Lizenzen, Dokumenten, Beschaffung, Ausgaben, KEV und AD-Konten sowie eigene Termine in Monats- und Listenansicht; persönliches Abo für Outlook (ICS). Details: [Kalender](Kalender) |
+| Verträge und Finanzen | Verträge (auch Hardwarelizenzen) mit Zahlungsplänen, Kosten und Abrechnungsintervall sowie Kündigungsfristen; Jahresbudgets, Budgetpositionen, Ist- und erwartete Ausgaben, Lieferanten |
 | Beschaffung | Anträge mit Leitungsfreigabe, SAP-Anbindung, automatische Geräteanlage |
-| Rechnungseingang | Postfach (Microsoft 365) und Upload, lokale Texterkennung (OCR), Prüfung, Zuordnung und Dokumentenfreigaben |
-| Support | Mitarbeiter-Portal mit Tickets, Anhängen, Hardware-Genehmigung und Artikelvorschlägen aus Outline (Wissensdatenbank); Ticketbearbeitung für die IT |
+| Rechnungseingang | Postfach (Microsoft 365) und Upload, lokale Texterkennung (OCR), optional lokales Sprachmodell, Prüfung, Zuordnungsregeln und Dokumentenfreigaben |
+| Support | Mitarbeiter-Portal (`/support`) mit Tickets, Anhängen, betroffener Software, Hardware-Genehmigung und Artikelvorschlägen aus Outline (Wissensdatenbank); Ticketbearbeitung für die IT |
 | Aufgaben | Kanban-Board mit Checklisten, Verknüpfungen und Wiederholung (täglich bis jährlich); Ein- und Austritte aus anpassbaren Vorlagen (beim Austritt mit Geräten und lizenzierter Software der Person) |
-| Netzwerk | Subnetze und IP-Adressen mit Vergabebereichen |
-| Automatisierung | Workflow-Baukasten (Packstub Flow) mit Triggern für Datum, Zeitplan und Webhook; PowerShell über Intune |
-| Verwaltung | Rollen und Rechte (Shield), Änderungsprotokoll, Entra-SSO, Einstellungen im Panel |
+| Netzwerk | Subnetze und IP-Adressen mit Vergabebereichen; jede IP-Adresse gehört zu einem Gerät |
+| Verzeichnis | Mitarbeiter-Abgleich mit dem Active Directory, automatische Ein- und Austrittsaufgaben: [Active Directory](Active-Directory) |
+| Automatisierung | Workflow-Baukasten (Packstub Flow) mit Triggern für Datum, Zeitplan und Webhook, Workflow-Läufen und Geheimnissen; PowerShell-Skripte über Intune |
+| Verwaltung | Benutzer, Rollen und Rechte (Shield), Abteilungen, Jobtitel, externe Dienstleister, Zusatzfelder, Betriebsdateien, Änderungsprotokoll, Einstellungen im Panel |
+| Anmeldung und Sicherheit | Lokale Konten mit Passwörtern ab 12 Zeichen und optionaler Authenticator-App (mit Wiederherstellungscodes), Entra-SSO, Sicherheits-Header, revisionssicheres Audit-Log mit SIEM-Weiterleitung: [Anmeldung und Sicherheit](Anmeldung-und-Sicherheit), [Audit-Log und SIEM](Audit-Log-und-SIEM) |
+| API und MCP | REST-API (`/api/v1`, OpenAPI) und MCP-Server (`/mcp`) mit persönlichen Tokens: [API und MCP-Server](API-und-MCP-Server) |
 | E-Mail | Alle Benachrichtigungen im Branding (Logo, Akzentfarbe), Outlook-tauglich (Tabellenlayout, VML-Schaltflächen, eingebettetes Logo); Texte, Signatur (HTML) und Fußzeile unter Einstellungen → E-Mail und E-Mail-Vorlagen mit Vorschau und Test-E-Mail |
+| Betrieb | Installation, Sicherung, Updates aus CLI und Oberfläche, Update-Kanäle, Offline-Bundles und ein Demo-Modus für Testsysteme |
+
+Zeiten werden in UTC gespeichert und in der Oberfläche in Ortszeit (Europe/Berlin) angezeigt; „heute“ richtet sich nach dem Ortskalender. Oberfläche, Validierungs- und Fehlermeldungen sind deutsch.
 
 ## Rollen
 
-`super_admin` und `panel_user` sind die Basisrollen. Die Rolle `it` (angelegt mit `php artisan db:seed --class=SoftwarePermissionsSeeder`) darf Software verwalten sowie Geräte und Verträge lesen und erhält die Benachrichtigungen zu Schwachstellen und Fristen. Weitere Rollen gibt es für Support, Beschaffung und Dokumentenfreigaben.
+`super_admin` und `panel_user` sind die Basisrollen. Die Rolle `it` (angelegt mit `php artisan db:seed --class=SoftwarePermissionsSeeder`, abgeglichen mit `infravo:sync-it-role`) darf Software verwalten sowie Geräte und Verträge lesen und erhält die Benachrichtigungen zu Schwachstellen und Fristen. Weitere Rollen gibt es für Support, Beschaffung und Dokumentenfreigaben. Rechte auf eigene Kalendertermine erhalten automatisch alle Rollen, die die entsprechenden Rechte auf Aufgaben haben.
 
 ## Geplante Aufgaben
 
 | Befehl | Zeitpunkt | Zweck |
 | --- | --- | --- |
 | `advisories:sync` | alle 15 Minuten | BSI-Meldungen laden und mit der Software abgleichen |
+| `vulnerabilities:sync` | täglich 6:15 Uhr | CVEs aus NVD und CIRCL laden, KEV und EPSS ergänzen, mit der Software abgleichen |
 | `SyncIntuneDevices` / `SyncIntuneSoftware` | je nach Intervall / alle 5 Minuten | Geräte und installierte Software aus Intune |
+| `SyncDirectory` | je nach Intervall (Prüfung alle 5 Minuten) | Mitarbeiter aus dem Active Directory |
+| `SyncProcurementFromSap` | werktags 6–20 Uhr, alle 30 Minuten | Beschaffungsstatus aus SAP |
 | `deadlines:remind` | werktags 7:30 Uhr | Garantie-, Support- und Kündigungsfristen an die IT-Rolle melden |
-| `documents:remind`, `procurement:remind` | werktags | Erinnerungen an offene Freigaben |
+| `documents:remind` | stündlich 8–18 Uhr | Erinnerungen an offene Dokumentenfreigaben |
+| `procurement:remind` | werktags 8:15 Uhr | Erinnerungen an offene Beschaffungsfreigaben |
 | `contracts:sync-charges` | stündlich | Zahlungspläne und erwartete Ausgaben |
 | `invoices:sync-mailbox` | alle 5 Minuten | Rechnungspostfach abrufen |
+| `entra:sync-photos` | täglich 2:45 Uhr | Profilbilder aus Entra ID (wenn aktiviert) |
+| `audit:forward` | jede Minute | Audit-Log an das SIEM senden (wenn aktiviert) |
+| `audit:verify` | täglich 3:30 Uhr | Hash-Kette des Audit-Logs prüfen |
+| `queue:prune-failed` | täglich | Fehlgeschlagene Jobs älter als 30 Tage entfernen |
 
-Die Einstellungen für Intune, Software-Sync, Schwachstellenprüfung und Fristen-Erinnerungen liegen unter **Einstellungen** im Panel.
+Die Einstellungen für Intune, Software-Sync, Schwachstellenprüfung, CVE-Import, Fristen-Erinnerungen und Kalender-Abo liegen unter **Einstellungen** im Panel.
