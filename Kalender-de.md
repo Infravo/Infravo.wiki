@@ -1,5 +1,7 @@
 # Kalender
 
+[English](Calendar) · **Deutsch**
+
 Der Menüpunkt **Kalender** (direkt unter dem Dashboard) zeigt alle offenen Fristen aus Infravo zusammen mit eigenen Terminen. Jeder sieht nur die Bereiche, die er auch sonst lesen darf; ohne Leserecht auf mindestens einen Bereich ist die Seite gesperrt.
 
 ## Ansichten

@@ -1,5 +1,7 @@
 # Schwachstellen
 
+[English](Vulnerabilities) · **Deutsch**
+
 Infravo gleicht zwei Quellen mit der installierten Software ab und zeigt die Treffer gemeinsam unter **Software → Schwachstellen** und im Dashboard-Widget.
 
 ## BSI-Sicherheitsmeldungen
@@ -20,4 +22,4 @@ Unter **Software → CVE-Katalog** stehen die CVEs mit CVSS-Wert, KEV- und Ranso
 
 ## Aufgaben und Benachrichtigungen
 
-Dringende Treffer aus beiden Quellen erzeugen eine Aufgabe „Schwachstelle prüfen“ mit den betroffenen Geräten und eine E-Mail an die IT-Rolle. Aktiv ausgenutzte oder kritische Treffer bekommen Priorität „dringend“ und drei Tage Frist, die übrigen Priorität „hoch“ und 14 Tage. Das gilt auch für alte CVEs, die neu in den KEV-Katalog aufgenommen werden. Die automatischen Aufgaben lassen sich in den Einstellungen abschalten. KEV-Fristen erscheinen außerdem im [Kalender](Kalender).
+Dringende Treffer aus beiden Quellen erzeugen eine Aufgabe „Schwachstelle prüfen“ mit den betroffenen Geräten und eine E-Mail an die IT-Rolle. Aktiv ausgenutzte oder kritische Treffer bekommen Priorität „dringend“ und drei Tage Frist, die übrigen Priorität „hoch“ und 14 Tage. Das gilt auch für alte CVEs, die neu in den KEV-Katalog aufgenommen werden. Die automatischen Aufgaben lassen sich in den Einstellungen abschalten. KEV-Fristen erscheinen außerdem im [Kalender](Kalender-de).

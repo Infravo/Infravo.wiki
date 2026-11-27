@@ -1,10 +1,12 @@
-# Mitarbeiter-Abgleich mit dem Active Directory
+# Employee sync with Active Directory
 
-Unter **Einstellungen → Verzeichnis** wird ein On-Premises-Active-Directory per LDAP/LDAPS angebunden (Host, Basis-DN, Dienstkonto mit Leserechten; das Verzeichnis wird nie verändert). Mit „Mitarbeiter abgleichen“ liest ein geplanter Job (Intervall einstellbar, Prüfung alle fünf Minuten) die Benutzerkonten seitenweise aus und legt sie als Liste **Verwaltung → Mitarbeiter (AD)** ab. Die Liste ist nur lesbar und braucht die Berechtigungen `ViewAny:DirectoryUser` / `View:DirectoryUser` (die IT-Rolle erhält sie über `infravo:sync-it-role`).
+**English** · [Deutsch](Active-Directory-de)
 
-- Der erste Lauf erfasst nur die Ausgangslage und legt keine Aufgaben an.
-- Danach erzeugt ein neues Konto (höchstens 14 Tage alt) eine Eintritts-Aufgabe, ein deaktiviertes Konto eine Austritts-Aufgabe mit den zugeordneten Geräten und einem Rückgabeprotokoll – jeweils aus der ersten Vorlage der Art „Eintritt“ bzw. „Austritt“. Die automatischen Aufgaben lassen sich abschalten; manuell startet man sie in der Liste.
-- Geräte werden über das zugewiesene Benutzerkonto oder über „Zugewiesen an“ (Name, UPN, E-Mail) gefunden; das Benutzerkonto in Infravo wird über die E-Mail-Adresse verknüpft.
-- Schutz: Liefert das Verzeichnis keine Konten oder fehlen mehr als die Hälfte der bekannten, bricht der Abgleich ab.
+Under **Settings → Active Directory**, an on-premises Active Directory is connected via LDAP/LDAPS (host, base DN, service account with read access; the directory is never changed). With "Sync employees", a scheduled job (configurable interval, checked every five minutes) reads the user accounts page by page and stores them as the list **Management → Employees (AD)**. The list is read-only and needs the permissions `ViewAny:DirectoryUser` / `View:DirectoryUser` (the IT role gets them via `infravo:sync-it-role`).
 
-Manuell: `./vendor/bin/sail artisan directory:sync`. Der Abgleich ist gegen ein echtes Active Directory noch nicht geprüft; Parser und Ablauf werden mit einer Testquelle getestet.
+- The first run only records the starting point and creates no tasks.
+- After that, a new account (at most 14 days old) creates an onboarding task, and a disabled account an offboarding task with the assigned devices and a return protocol, each from the first template of the kind "Onboarding" or "Offboarding". The automatic tasks can be turned off; you can start them manually from the list.
+- Devices are found via the assigned user account or via "Assigned to" (name, UPN, e-mail); the Infravo user account is linked via the e-mail address.
+- Safeguard: if the directory returns no accounts or more than half of the known ones are missing, the sync aborts.
+
+Manually: `./vendor/bin/sail artisan directory:sync`. The sync has not been tested against a real Active Directory yet; the parser and the flow are tested with a test source.

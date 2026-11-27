@@ -1,5 +1,7 @@
 # Release-Prozess
 
+[English](Release-Process) · **Deutsch**
+
 Ein Release entsteht durch einen Git-Tag. Die Pipeline baut und prüft alles; Sie müssen nur die Angaben vorbereiten und die Ergebnisse kontrollieren.
 
 ## 1. Vorbereiten

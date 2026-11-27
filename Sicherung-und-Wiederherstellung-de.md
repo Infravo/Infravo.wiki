@@ -1,5 +1,7 @@
 # Sicherung und Wiederherstellung
 
+[English](Backup-and-Restore) · **Deutsch**
+
 ```sh
 infravo backup --passphrase-file /root/.infravo-backup-key   # verschlüsselte Sicherung nach /opt/infravo/backups
 infravo backup schedule --daily 02:30 --keep 14 --passphrase-file /root/.infravo-backup-key

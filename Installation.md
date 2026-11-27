@@ -1,36 +1,40 @@
-# Installation auf einem eigenen Server
+# Installation on your own server
 
-Infravo läuft als Docker-Compose-Stack (Anwendung, Queue-Worker, Scheduler, MySQL, Redis, OCR). Voraussetzungen: Linux-Server mit Docker 24 oder neuer samt Compose v2, mindestens 4 GB RAM und 10 GB freier Speicher, Zugriff mit `sudo`.
+**English** · [Deutsch](Installation-de)
+
+Infravo runs as a Docker Compose stack (application, queue worker, scheduler, MySQL, Redis, OCR). Requirements: a Linux server with Docker 24 or newer including Compose v2, at least 4 GB RAM and 10 GB free disk space, and `sudo` access.
 
 ```sh
 curl -fsSL https://get.infravo.de | sudo sh
 ```
 
-Der Installer lädt das Kommandozeilenprogramm `infravo`, prüft dessen Prüfsumme und startet die Einrichtung. Sie fragt nach der Domain und danach, ob ein Caddy-Server mitinstalliert werden soll oder ein eigener Reverse Proxy zum Einsatz kommt, erzeugt alle Geheimnisse (`/opt/infravo/.env`, Rechte 600), richtet Datenbank und das revisionssichere Audit-Log ein und legt den ersten Administrator an. Ohne Rückfragen:
+The installer downloads the command-line tool `infravo`, checks its checksum and starts the setup. The setup asks for the domain and whether a Caddy server should be installed or your own reverse proxy is used. It generates all secrets (`/opt/infravo/.env`, permissions 600), sets up the database and the tamper-proof audit log, and creates the first administrator. Without questions:
 
 ```sh
-curl -fsSL https://get.infravo.de | sudo sh -s -- --domain infravo.firma.de --proxy caddy --tls acme --yes
+curl -fsSL https://get.infravo.de | sudo sh -s -- --domain infravo.example.com --proxy caddy --tls acme --yes
 ```
 
-Bei der Einrichtung wählen Sie, wer HTTPS übernimmt:
+During setup you choose who handles HTTPS:
 
-| `--proxy` | Verwendung |
+| `--proxy` | Use |
 |---|---|
-| `caddy` | Ein Caddy-Server wird mitinstalliert und belegt Port 80 und 443. Das Zertifikat kommt je nach `--tls` aus Ihrer eigenen CA (`files`, PEM-Dateien mit `--cert` und `--key`), aus Caddys interner CA (`internal`), von Let's Encrypt (`acme`) oder von einem eigenen ACME-Server wie step-ca (`acme-custom` mit `--acme-url`, optional `--acme-root`). |
-| `external` | Kein Caddy. Infravo bietet nur HTTP an (Standard `127.0.0.1:8080`, änderbar mit `--bind` und `--http-port`); Ihr eigener Reverse Proxy (nginx, Traefik, HAProxy, …) terminiert TLS, leitet an diese Adresse weiter und setzt `Host`, `X-Forwarded-Proto` und `X-Forwarded-For`. Die öffentliche Adresse geben Sie mit `--public-url` an. |
+| `caddy` | A Caddy server is installed and uses ports 80 and 443. Depending on `--tls`, the certificate comes from your own CA (`files`, PEM files with `--cert` and `--key`), from Caddy's internal CA (`internal`), from Let's Encrypt (`acme`) or from your own ACME server such as step-ca (`acme-custom` with `--acme-url`, optionally `--acme-root`). |
+| `external` | No Caddy. Infravo only serves HTTP (default `127.0.0.1:8080`, change with `--bind` and `--http-port`); your own reverse proxy (nginx, Traefik, HAProxy, …) terminates TLS, forwards to this address and sets `Host`, `X-Forwarded-Proto` and `X-Forwarded-For`. Pass the public address with `--public-url`. |
 
-Beispiel für ein internes Netz mit eigener CA (PEM mit Zwischenzertifikaten, Schlüssel unverschlüsselt):
+Example for an internal network with your own CA (PEM with intermediate certificates, unencrypted key):
 
 ```sh
-sudo infravo install --proxy caddy --tls files --cert fullchain.pem --key key.pem --domain infravo.firma.intern
+sudo infravo install --proxy caddy --tls files --cert fullchain.pem --key key.pem --domain infravo.example.internal
 ```
 
-Das Zertifikat wird beim Installieren geprüft (Paar, Ablauf, Name). Ein neues Zertifikat aus Ihrer CA spielen Sie ohne Ausfall ein mit `infravo tls install --cert … --key …`; `infravo doctor` warnt 14 Tage vor Ablauf.
+The certificate is checked during installation (pair, expiry, name). Install a new certificate from your CA without downtime with `infravo tls install --cert … --key …`; `infravo doctor` warns 14 days before expiry.
 
-Weitere Optionen: `--http-port`, `--https-port`, `--bind`, `--version X.Y.Z`, `--with-llm` (lokales Sprachmodell für die Rechnungserkennung, braucht etwa 6 GB RAM) und `--no-admin`.
+More options: `--http-port`, `--https-port`, `--bind`, `--version X.Y.Z`, `--with-llm` (local language model for invoice recognition, needs about 6 GB RAM) and `--no-admin`.
 
-## Demo-Modus
+The interface starts in English. Change the default language under **Settings → General → Language**; every user can choose their own language in the profile: [Languages](Languages).
 
-Für Test- und Vorführsysteme füllt `infravo demo` die Installation mit Beispieldaten (Lieferanten, Geräte, Software, Verträge, Budgets, Subnetze, Aufgaben) und legt den Benutzer **Admin** mit dem Passwort **Admin** an. Der Befehl verlangt zur Bestätigung die Eingabe `DEMO` (oder `--yes`). Lokal entspricht das `php artisan infravo:demo`.
+## Demo mode
 
-**Niemals auf einem produktiven System ausführen:** Das Konto „Admin“ hat ein bekanntes Passwort und volle Rechte.
+For test and demo systems, `infravo demo` fills the installation with sample data (suppliers, devices, software, contracts, budgets, subnets, tasks) and creates the user **Admin** with the password **Admin**. The command asks you to type `DEMO` to confirm (or pass `--yes`). Locally, the equivalent is `php artisan infravo:demo`.
+
+**Never run it on a production system:** the account "Admin" has a known password and full permissions.

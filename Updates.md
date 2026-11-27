@@ -1,21 +1,23 @@
 # Updates
 
+**English** · [Deutsch](Updates-de)
+
 ```sh
-infravo update check          # Ist eine neuere Version verfügbar? (Exit-Code 10 = ja)
-infravo update                # Auf die neueste Version aktualisieren
+infravo update check          # Is a newer version available? (exit code 10 = yes)
+infravo update                # Update to the latest version
 infravo update --version 1.4.2 --passphrase-file /root/.infravo-backup-key
-infravo rollback              # Auf die Version vor dem letzten Update zurücksetzen
+infravo rollback              # Go back to the version before the last update
 ```
 
-Ein Update ersetzt die Container-Images; deshalb gehören auch neue PHP-Versionen und Sicherheitsupdates der Basis-Images zu einem normalen Release. Ablauf von `infravo update`:
+An update replaces the container images; new PHP versions and security updates of the base images are therefore part of a normal release. How `infravo update` works:
 
-1. **Prüfen:** Das Release (`release.json`, `compose.yaml`) wird geladen und gegen die Prüfsummen geprüft. Ist `cosign` installiert, wird zusätzlich die Signatur der Prüfsummen geprüft (`INFRAVO_REQUIRE_SIGNATURE=1` macht sie zur Pflicht). Das Release kann eine Mindestversion für das direkte Update und ein neueres CLI verlangen; das CLI aktualisiert sich dann selbst.
-2. **Vorprüfung:** Alle Dienste müssen gesund sein, mindestens 5 GB Speicher frei. Ändert ein Release die MySQL-Version, verlangt das CLI die ausdrückliche Bestätigung mit `--allow-db-upgrade`.
-3. **Laden im laufenden Betrieb:** Die neuen Images werden geladen, während Infravo weiterläuft. Ihr Digest muss dem aus dem Release entsprechen.
-4. **Wartungsmodus und Sicherung:** Infravo geht in den Wartungsmodus, danach entsteht eine Sicherung (`…-pre-update-<alt>-to-<neu>`), die Grundlage für den Rollback.
-5. **Umschalten:** Migrationen laufen mit dem neuen Image, dann starten die Dienste neu. Ein Gesundheitstest prüft `/up`, die Anmeldeseite, die Hash-Kette des Audit-Logs sowie Queue-Worker und Scheduler.
-6. **Automatischer Rollback:** Scheitert Migration, Start oder Gesundheitstest, stellt das CLI die alte Version samt Sicherung wieder her, denn Migrationen sind nicht umkehrbar. Der Vorgang steht als `update.completed` bzw. `update.rolled_back` im Audit-Log.
+1. **Check:** the release (`release.json`, `compose.yaml`) is downloaded and checked against the checksums. If `cosign` is installed, the checksum signature is verified as well (`INFRAVO_REQUIRE_SIGNATURE=1` makes it mandatory). A release can require a minimum version for a direct update and a newer CLI; the CLI then updates itself.
+2. **Pre-checks:** all services must be healthy and at least 5 GB of disk space free. If a release changes the MySQL version, the CLI requires explicit confirmation with `--allow-db-upgrade`.
+3. **Pull while running:** the new images are pulled while Infravo keeps running. Their digest must match the one in the release.
+4. **Maintenance mode and backup:** Infravo goes into maintenance mode, then a backup is created (`…-pre-update-<old>-to-<new>`) as the basis for a rollback.
+5. **Switch:** migrations run with the new image, then the services restart. A health check tests `/up`, the sign-in page, the audit log hash chain, the queue worker and the scheduler.
+6. **Automatic rollback:** if a migration, the start or the health check fails, the CLI restores the old version and the backup, because migrations cannot be reversed. The outcome is recorded as `update.completed` or `update.rolled_back` in the audit log.
 
-`infravo rollback` setzt nach einem erfolgreichen Update manuell zurück; alle Änderungen seit dem Update gehen dabei verloren. Der Zustand des letzten Updates steht in `update.state`, das Ergebnis der letzten Prüfung in `update-status.json` (für die Oberfläche). Mit `--no-backup` entfällt die Sicherung, ein automatischer Rollback ist dann nicht möglich.
+`infravo rollback` goes back manually after a successful update; all changes since the update are lost. The state of the last update is in `update.state`, the result of the last check in `update-status.json` (for the interface). With `--no-backup` no backup is made, and an automatic rollback is then not possible.
 
-**Für Maintainer:** `docker/release.meta` steuert `min_upgrade_from`, `requires_cli` und `breaking` im Manifest. `infravo` wird bei Änderungen am Format von `.env` oder Compose-Datei mit `CLI_TEMPLATE` erhöht; neue `.env`-Schlüssel ergänzt eine Funktion `env_step_<n>` im CLI. Datenbank-Migrationen müssen so geschrieben sein, dass ein fehlgeschlagener Lauf gefahrlos wiederholbar ist (der Rollback stellt die Sicherung wieder her).
+**For maintainers:** `docker/release.meta` controls `min_upgrade_from`, `requires_cli` and `breaking` in the manifest. When the format of `.env` or the Compose file changes, increase `CLI_TEMPLATE` in `infravo`; new `.env` keys are added by a function `env_step_<n>` in the CLI. Database migrations must be written so that a failed run can safely be repeated (the rollback restores the backup).

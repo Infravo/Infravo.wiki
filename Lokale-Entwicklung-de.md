@@ -1,6 +1,8 @@
 # Lokale Entwicklung
 
-Voraussetzungen und Abläufe für die Entwicklung auf dem eigenen Rechner. Für den Betrieb auf einem Server siehe [Installation](Installation).
+[English](Local-Development) · **Deutsch**
+
+Voraussetzungen und Abläufe für die Entwicklung auf dem eigenen Rechner. Für den Betrieb auf einem Server siehe [Installation](Installation-de).
 
 ## Lokaler Start
 
@@ -41,6 +43,10 @@ Neue Benutzer erhalten keine Rolle automatisch. Nur ausdrücklich vergebene Roll
 
 
 Fehlende lokale MySQL-/Redis-Schlüssel können mit `php artisan infravo:configure-local` erzeugt werden. Vorhandene Schlüssel bleiben erhalten; `.env` wird nicht versioniert und erhält Dateirechte `0600`.
+
+## Übersetzungen
+
+Oberflächentexte stehen im Code auf Englisch in `__()`; die deutschen Übersetzungen liegen in `lang/de.json`. Details: [Sprachen](Sprachen-de#übersetzen). Protokollmeldungen, Konsolenausgaben, API- und MCP-Texte sowie Audit-Einträge sind nur englisch.
 
 ## Integrierte Plugins
 

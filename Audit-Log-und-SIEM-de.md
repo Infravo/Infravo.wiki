@@ -1,6 +1,8 @@
 # Audit-Log (ISO 27001 / NIS2)
 
-Unter **Einstellungen → Protokolle → Audit-Log** (Berechtigungen `ViewAny`, `View`, `Export`, `Verify` auf `AuditLog`; standardmäßig nur Super-Admins) liegt ein revisionssicheres Protokoll, getrennt vom veränderlichen „Änderungsprotokoll“. Es erfasst Anmeldungen, Fehlversuche und Sperren, Rollen- und Rechteänderungen, jede Datenänderung (aus dem Änderungsprotokoll übernommen, Zugangsdaten werden unkenntlich gemacht), Änderungen an den Einstellungen (nur Feldnamen), CSV-Exporte, Verzeichnis-Abgleiche sowie das Ansehen, Exportieren und Prüfen des Audit-Logs selbst.
+[English](Audit-Log-and-SIEM) · **Deutsch**
+
+Unter **Einstellungen → Protokolle → Audit-Log** (Berechtigungen `ViewAny`, `View`, `Export`, `Verify` auf `AuditLog`; standardmäßig nur Super-Admins) liegt ein revisionssicheres Protokoll, getrennt vom veränderlichen „Änderungsprotokoll“. Es erfasst Anmeldungen, Fehlversuche und Sperren, Rollen- und Rechteänderungen, jede Datenänderung (aus dem Änderungsprotokoll übernommen, Zugangsdaten werden unkenntlich gemacht), Änderungen an den Einstellungen (nur Feldnamen), CSV-Exporte, Verzeichnis-Abgleiche sowie das Ansehen, Exportieren und Prüfen des Audit-Logs selbst. Audit-Einträge werden unabhängig von der Oberflächensprache immer englisch geschrieben.
 
 Schutz in vier Schichten:
 

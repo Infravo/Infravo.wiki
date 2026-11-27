@@ -1,27 +1,37 @@
 **[Infravo](Home)**
 
-**Einstieg**
-- [Funktionsumfang](Funktionsumfang)
+**Getting started**
+- [Features](Features)
 - [Installation](Installation)
+- [Languages](Languages)
 
-**Funktionen**
-- [Kalender](Kalender)
-- [Schwachstellen](Schwachstellen)
-- [API und MCP](API-und-MCP-Server)
+**Features**
+- [Calendar](Calendar)
+- [Vulnerabilities](Vulnerabilities)
+- [API and MCP](API-and-MCP-Server)
 
-**Betrieb**
-- [Betrieb mit dem CLI](Betrieb-mit-dem-CLI)
-- [Sicherung](Sicherung-und-Wiederherstellung)
+**Operations**
+- [Operating with the CLI](Operating-with-the-CLI)
+- [Backup and restore](Backup-and-Restore)
 - [Updates](Updates)
-- [System-Updates](System-Updates-in-der-Oberflaeche)
-- [Kanäle und Offline](Update-Kanaele-und-Offline-Betrieb)
+- [System updates](System-Updates-in-the-Interface)
+- [Channels and offline](Update-Channels-and-Offline-Operation)
 
-**Anbindungen und Sicherheit**
-- [Anmeldung und Sicherheit](Anmeldung-und-Sicherheit)
+**Integrations and security**
+- [Sign-in and security](Sign-in-and-Security)
 - [Entra ID](Microsoft-Entra-ID)
 - [Active Directory](Active-Directory)
-- [Audit-Log und SIEM](Audit-Log-und-SIEM)
+- [Audit log and SIEM](Audit-Log-and-SIEM)
 
-**Entwicklung**
-- [Lokale Entwicklung](Lokale-Entwicklung)
-- [Release-Prozess](Release-Prozess)
+**Development**
+- [Local development](Local-Development)
+- [Release process](Release-Process)
+
+---
+
+**[Deutsch](Home-de)**
+- [Funktionsumfang](Funktionsumfang-de) · [Installation](Installation-de) · [Sprachen](Sprachen-de)
+- [Kalender](Kalender-de) · [Schwachstellen](Schwachstellen-de) · [API und MCP](API-und-MCP-Server-de)
+- [Betrieb mit dem CLI](Betrieb-mit-dem-CLI-de) · [Sicherung](Sicherung-und-Wiederherstellung-de) · [Updates](Updates-de) · [System-Updates](System-Updates-in-der-Oberflaeche-de) · [Kanäle und Offline](Update-Kanaele-und-Offline-Betrieb-de)
+- [Anmeldung und Sicherheit](Anmeldung-und-Sicherheit-de) · [Entra ID](Microsoft-Entra-ID-de) · [Active Directory](Active-Directory-de) · [Audit-Log und SIEM](Audit-Log-und-SIEM-de)
+- [Lokale Entwicklung](Lokale-Entwicklung-de) · [Release-Prozess](Release-Prozess-de)

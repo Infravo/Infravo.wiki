@@ -1,5 +1,7 @@
 # API und MCP-Server
 
+[English](API-and-MCP-Server) · **Deutsch**
+
 Skripte und KI-Clients (Claude Code, Cursor …) greifen mit den **Rechten des Token-Inhabers** auf Infravo zu. Die API ist standardmäßig aus.
 
 1. Ein Administrator aktiviert sie unter **Einstellungen → API & MCP**.
@@ -16,6 +18,7 @@ curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/jso
 - **Schreiben:** Geräte, Lieferanten, Verträge, Software und Lizenzen, Subnetze und IP-Adressen (mit Gerät), Tickets samt Nachrichten, Aufgaben, Budgets und weitere Stammdaten lassen sich anlegen, ändern und löschen. Validierung und Löschschutz entsprechen der Oberfläche (Fehler als `422`). Freigabe- und Buchungsabläufe (Beschaffung, Dokumentenfreigaben, Rechnungseingang, Übergaben), Audit-Log und Benutzer sind nur lesbar.
 - **Nicht enthalten:** Einstellungen, Geheimnisse, Rollen, Workflows sowie Windows-Produkt- und Lizenzschlüssel.
 - **Audit:** Änderungen erscheinen im Änderungsprotokoll mit dem Kanal `api` bzw. `mcp` und dem Token-Namen; Erzeugen und Widerrufen von Tokens steht im Audit-Log.
+- **Sprache:** Feldnamen, OpenAPI- und Tool-Beschreibungen sind englisch; Validierungsmeldungen folgen der Sprache des Token-Inhabers ([Sprachen](Sprachen-de)).
 
 **MCP-Server:** `list_resources`, `search_records`, `get_record`, `create_record`, `update_record`, `delete_record` sowie `license_balance` (Unter-/Überlizenzierung) und `next_free_ip`. Schreibende Tools erscheinen nur mit entsprechendem Token.
 
