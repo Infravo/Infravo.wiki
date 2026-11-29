@@ -2,6 +2,8 @@
 
 **English** · [Deutsch](Home-de)
 
+![Infravo dashboard](https://raw.githubusercontent.com/Infravo/Infravo/main/.github/screenshot.png)
+
 IT operations application for the IT department, built with Laravel 13 and Filament 5. There are two panels: `/infravo` for IT and `/support` as a portal for employees. The interface is available in English (default) and German: [Languages](Languages).
 
 Install on a Linux server with Docker:
