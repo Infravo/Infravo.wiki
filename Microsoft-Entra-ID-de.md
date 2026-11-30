@@ -5,7 +5,7 @@
 In Entra eine App als **Web-Anwendung für einen einzelnen Tenant** registrieren. Die Web-Redirect-URI muss exakt lauten:
 
 ```text
-http://localhost:8000/infravo/oauth/callback/microsoft
+http://localhost:8000/app/oauth/callback/microsoft
 ```
 
 Die App verwendet OpenID Connect und die delegierte Microsoft-Graph-Berechtigung `User.Read`. In der lokalen `.env` die tatsächlichen Werte eintragen; die Vorlage enthält bewusst keine Zugangsdaten:
@@ -15,7 +15,7 @@ ENTRA_ENABLED=true
 ENTRA_TENANT_ID=
 ENTRA_CLIENT_ID=
 ENTRA_CLIENT_SECRET=
-ENTRA_REDIRECT_URI="${APP_URL}/infravo/oauth/callback/microsoft"
+ENTRA_REDIRECT_URI="${APP_URL}/app/oauth/callback/microsoft"
 ```
 
 Danach `./vendor/bin/sail artisan config:clear` und `docker compose restart laravel.test queue scheduler` ausführen. Der Tenant muss eine konkrete Tenant-UUID sein; `common` und `organizations` werden nicht akzeptiert. Den Browser immer über die konfigurierte `APP_URL` öffnen, damit die Sitzung beim Callback erhalten bleibt.

@@ -5,7 +5,7 @@
 ## Accounts and roles
 
 - Public registration is disabled. Administrators create accounts (in the panel or with `infravo admin create`).
-- New users get no role automatically; only explicitly assigned roles `super_admin` or `panel_user` grant access to the panel `/infravo`.
+- New users get no role automatically; only explicitly assigned roles `super_admin` or `panel_user` grant access to the panel `/app`.
 - An existing account is never turned into an administrator automatically.
 
 ## Passwords
@@ -14,7 +14,7 @@ The same rule applies everywhere: at least 12 characters, in the profile, in use
 
 ## Authenticator app (two-factor sign-in)
 
-- Every user with a local account can set up an authenticator app (TOTP, e.g. Microsoft Authenticator) in the profile, in both panels (`/infravo` and `/support`).
+- Every user with a local account can set up an authenticator app (TOTP, e.g. Microsoft Authenticator) in the profile, in both panels (`/app` and `/support`).
 - Setup creates recovery codes in case the phone is lost. Keep them somewhere else.
 - Administrators can reset the app for another account on its edit page; this is recorded in the audit log.
 - With sign-in via Entra ID, the tenant's multi-factor policy applies.

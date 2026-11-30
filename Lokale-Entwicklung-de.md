@@ -15,9 +15,9 @@ composer run setup
 
 Der Befehl installiert die gesperrten Paketversionen, legt eine fehlende `.env` an, erzeugt fehlende lokale Schlüssel, startet die Container, migriert MySQL, initialisiert Rollen/Berechtigungen und baut die Frontend-Assets. Bestehende Schlüssel und Daten bleiben erhalten. Es wird kein Benutzer angelegt.
 
-Das Panel verwendet den Pfad `/infravo`.
+Das Panel verwendet den Pfad `/app`.
 
-Die bereits eingerichtete Umgebung lässt sich anschließend mit `composer run dev` oder `docker compose up -d` starten. Anmelden unter [http://localhost:8000/infravo/login](http://localhost:8000/infravo/login).
+Die bereits eingerichtete Umgebung lässt sich anschließend mit `composer run dev` oder `docker compose up -d` starten. Anmelden unter [http://localhost:8000/app/login](http://localhost:8000/app/login).
 
 | Dienst | Aufgabe |
 | --- | --- |

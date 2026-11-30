@@ -5,7 +5,7 @@
 ## Konten und Rollen
 
 - Öffentliche Registrierung ist abgeschaltet. Konten legen Administratoren an (im Panel oder mit `infravo admin create`).
-- Neue Benutzer erhalten keine Rolle automatisch; nur ausdrücklich vergebene Rollen `super_admin` oder `panel_user` erlauben den Zugang zum Panel `/infravo`.
+- Neue Benutzer erhalten keine Rolle automatisch; nur ausdrücklich vergebene Rollen `super_admin` oder `panel_user` erlauben den Zugang zum Panel `/app`.
 - Ein bestehendes Konto wird nie automatisch zum Administrator.
 
 ## Passwörter
@@ -14,7 +14,7 @@
 
 ## Authenticator-App (Zwei-Faktor-Anmeldung)
 
-- Jeder Benutzer mit lokalem Konto kann im Profil eine Authenticator-App (TOTP, z. B. Microsoft Authenticator) einrichten, in beiden Panels (`/infravo` und `/support`).
+- Jeder Benutzer mit lokalem Konto kann im Profil eine Authenticator-App (TOTP, z. B. Microsoft Authenticator) einrichten, in beiden Panels (`/app` und `/support`).
 - Bei der Einrichtung entstehen Wiederherstellungscodes für den Fall, dass das Telefon verloren geht. Bewahren Sie sie getrennt auf.
 - Administratoren können die App für ein anderes Konto auf dessen Bearbeitungsseite zurücksetzen; das wird im Audit-Log festgehalten.
 - Bei Anmeldung über Entra ID gilt die Mehrfaktor-Richtlinie des Tenants.

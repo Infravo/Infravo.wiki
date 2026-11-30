@@ -15,9 +15,9 @@ composer run setup
 
 The command installs the locked package versions, creates a missing `.env`, generates missing local keys, starts the containers, migrates MySQL, initializes roles and permissions and builds the frontend assets. Existing keys and data are kept. No user is created.
 
-The panel uses the path `/infravo`.
+The panel uses the path `/app`.
 
-Start the environment afterwards with `composer run dev` or `docker compose up -d`. Sign in at [http://localhost:8000/infravo/login](http://localhost:8000/infravo/login).
+Start the environment afterwards with `composer run dev` or `docker compose up -d`. Sign in at [http://localhost:8000/app/login](http://localhost:8000/app/login).
 
 | Service | Role |
 | --- | --- |

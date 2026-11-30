@@ -4,7 +4,7 @@
 
 ![Infravo-Dashboard](https://raw.githubusercontent.com/Infravo/Infravo/main/.github/screenshot.png)
 
-IT-Operations-Anwendung für die IT-Abteilung mit Laravel 13 und Filament 5. Es gibt zwei Panels: `/infravo` für die IT und `/support` als Portal für Mitarbeitende. Die Oberfläche gibt es auf Englisch (Standard) und Deutsch: [Sprachen](Sprachen-de).
+IT-Operations-Anwendung für die IT-Abteilung mit Laravel 13 und Filament 5. Es gibt zwei Panels: `/app` für die IT und `/support` als Portal für Mitarbeitende. Die Oberfläche gibt es auf Englisch (Standard) und Deutsch: [Sprachen](Sprachen-de).
 
 Installation auf einem Linux-Server mit Docker:
 
