@@ -13,7 +13,7 @@
 | Invoice inbox | Mailbox (Microsoft 365) and upload, local text recognition (OCR), optional local language model, review, routing rules and document approvals |
 | Support | Employee portal (`/support`) with tickets, attachments, affected software, hardware approval and article suggestions from Outline (knowledge base); ticket handling for IT |
 | Tasks | Kanban board with checklists, links and recurrence (daily to yearly); onboarding and offboarding from customizable templates (offboarding includes the person's devices and licensed software) |
-| Network | Subnets and IP addresses with allocation ranges; every IP address belongs to a device |
+| Network | Subnets with VLAN, port, interface and IP assignment; IP addresses with allocation ranges, linked to a device or with their own hostname and function; import of subnet and IP lists (XLSX/CSV) with column mapping |
 | Directory | Employee sync with Active Directory, automatic onboarding and offboarding tasks: [Active Directory](Active-Directory) |
 | Automation | Workflow builder (Packstub Flow) with date, schedule and webhook triggers, workflow runs and secrets; PowerShell scripts via Intune |
 | Management | Users, roles and permissions (Shield), departments, job titles, external service providers, custom fields, operating files, change log, settings in the panel |

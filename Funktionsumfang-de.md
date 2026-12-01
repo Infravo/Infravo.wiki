@@ -13,7 +13,7 @@
 | Rechnungseingang | Postfach (Microsoft 365) und Upload, lokale Texterkennung (OCR), optional lokales Sprachmodell, Prüfung, Zuordnungsregeln und Dokumentenfreigaben |
 | Support | Mitarbeiter-Portal (`/support`) mit Tickets, Anhängen, betroffener Software, Hardware-Genehmigung und Artikelvorschlägen aus Outline (Wissensdatenbank); Ticketbearbeitung für die IT |
 | Aufgaben | Kanban-Board mit Checklisten, Verknüpfungen und Wiederholung (täglich bis jährlich); Ein- und Austritte aus anpassbaren Vorlagen (beim Austritt mit Geräten und lizenzierter Software der Person) |
-| Netzwerk | Subnetze und IP-Adressen mit Vergabebereichen; jede IP-Adresse gehört zu einem Gerät |
+| Netzwerk | Subnetze mit VLAN, Port, Interface und IP-Adresszuweisung; IP-Adressen mit Vergabebereichen, mit einem Gerät verknüpft oder mit eigenem Hostname und eigener Funktion; Import von Subnetz- und IP-Listen (XLSX/CSV) mit Spaltenzuordnung |
 | Verzeichnis | Mitarbeiter-Abgleich mit dem Active Directory, automatische Ein- und Austrittsaufgaben: [Active Directory](Active-Directory-de) |
 | Automatisierung | Workflow-Baukasten (Packstub Flow) mit Triggern für Datum, Zeitplan und Webhook, Workflow-Läufen und Geheimnissen; PowerShell-Skripte über Intune |
 | Verwaltung | Benutzer, Rollen und Rechte (Shield), Abteilungen, Jobtitel, externe Dienstleister, Zusatzfelder, Betriebsdateien, Änderungsprotokoll, Einstellungen im Panel |
