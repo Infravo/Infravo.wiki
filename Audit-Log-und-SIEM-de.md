@@ -21,7 +21,7 @@ Grenzen: Wer das MySQL-Root-Konto besitzt, kann Trigger und Rechte ändern. Die 
 
 ## Weiterleitung an Wazuh
 
-**Einstellungen → Anbindungen → SIEM (Wazuh)**: Server, Port, Protokoll (UDP, TCP oder TLS) und Format. Jeder Eintrag wird als Syslog-Zeile mit JSON übertragen (Anwendung `infravo`, Facility `local0`). Der Fortschritt wird erst nach erfolgreichem Senden gespeichert; bei einem Ausfall wird ab dem letzten bestätigten Eintrag nachgesendet (mindestens einmal, Duplikate erkennt man an `seq` und `hash`). Der Scheduler prüft jede Minute; manuell: `php artisan audit:forward`.
+**Einstellungen → Anbindungen → SIEM**: Server, Port, Protokoll (UDP, TCP oder TLS) und Format. Jeder Eintrag wird als Syslog-Zeile mit JSON übertragen (Anwendung `infravo`, Facility `local0`). Der Fortschritt wird erst nach erfolgreichem Senden gespeichert; bei einem Ausfall wird ab dem letzten bestätigten Eintrag nachgesendet (mindestens einmal, Duplikate erkennt man an `seq` und `hash`). Der Scheduler prüft jede Minute; manuell: `php artisan audit:forward`.
 
 Beim Wazuh-Manager in `ossec.conf` den Syslog-Empfang freigeben (nur UDP oder TCP; für TLS einen rsyslog davorschalten):
 

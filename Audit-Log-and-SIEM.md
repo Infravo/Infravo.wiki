@@ -21,7 +21,7 @@ Limits: whoever owns the MySQL root account can change triggers and permissions.
 
 ## Forwarding to Wazuh
 
-**Settings → Integrations → SIEM (Wazuh)**: server, port, protocol (UDP, TCP or TLS) and format. Every entry is sent as a syslog line with JSON (application `infravo`, facility `local0`). Progress is only stored after a successful send; after an outage, sending resumes from the last confirmed entry (at least once; duplicates can be recognized by `seq` and `hash`). The scheduler checks every minute; manually: `php artisan audit:forward`.
+**Settings → Integrations → SIEM**: server, port, protocol (UDP, TCP or TLS) and format. Every entry is sent as a syslog line with JSON (application `infravo`, facility `local0`). Progress is only stored after a successful send; after an outage, sending resumes from the last confirmed entry (at least once; duplicates can be recognized by `seq` and `hash`). The scheduler checks every minute; manually: `php artisan audit:forward`.
 
 On the Wazuh manager, enable syslog reception in `ossec.conf` (UDP or TCP only; for TLS put an rsyslog in front):
 

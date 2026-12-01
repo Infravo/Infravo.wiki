@@ -2,7 +2,7 @@
 
 [English](Active-Directory) · **Deutsch**
 
-Unter **Einstellungen → Active Directory** wird ein On-Premises-Active-Directory per LDAP/LDAPS angebunden (Host, Basis-DN, Dienstkonto mit Leserechten; das Verzeichnis wird nie verändert). Mit „Mitarbeiter abgleichen“ liest ein geplanter Job (Intervall einstellbar, Prüfung alle fünf Minuten) die Benutzerkonten seitenweise aus und legt sie als Liste **Verwaltung → Mitarbeiter (AD)** ab. Die Liste ist nur lesbar und braucht die Berechtigungen `ViewAny:DirectoryUser` / `View:DirectoryUser` (die IT-Rolle erhält sie über `infravo:sync-it-role`).
+Unter **Einstellungen → SSO → Active Directory** wird ein On-Premises-Active-Directory per LDAP/LDAPS angebunden (Host, Basis-DN, Dienstkonto mit Leserechten; das Verzeichnis wird nie verändert). Mit „Mitarbeiter abgleichen“ liest ein geplanter Job (Intervall einstellbar, Prüfung alle fünf Minuten) die Benutzerkonten seitenweise aus und legt sie als Liste **Verwaltung → Mitarbeiter (AD)** ab. Die Liste ist nur lesbar und braucht die Berechtigungen `ViewAny:DirectoryUser` / `View:DirectoryUser` (die IT-Rolle erhält sie über `infravo:sync-it-role`).
 
 - Der erste Lauf erfasst nur die Ausgangslage und legt keine Aufgaben an.
 - Danach erzeugt ein neues Konto (höchstens 14 Tage alt) eine Eintritts-Aufgabe, ein deaktiviertes Konto eine Austritts-Aufgabe mit den zugeordneten Geräten und einem Rückgabeprotokoll – jeweils aus der ersten Vorlage der Art „Eintritt“ bzw. „Austritt“. Die automatischen Aufgaben lassen sich abschalten; manuell startet man sie in der Liste.
